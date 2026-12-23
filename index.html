@@ -36,6 +36,26 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
         .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+              /* Animasi Teks Footer Shimmer / Gradient Berjalan */
+        .footer-shimmer {
+            background: linear-gradient(90deg, #6b7280 0%, #10b981 35%, #14b8a6 50%, #10b981 65%, #6b7280 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShimmer 4s linear infinite;
+        }
+        .dark .footer-shimmer {
+            background: linear-gradient(90deg, #9ca3af 0%, #34d399 35%, #2dd4bf 50%, #34d399 65%, #9ca3af 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @keyframes textShimmer {
+            to { background-position: 200% center; }
+        }
+
     </style>
 </head>
 <body class="font-sans text-gray-800 dark:text-gray-200 transition-colors duration-300 overflow-hidden bg-gray-50 dark:bg-darkbg relative">
@@ -714,10 +734,10 @@
                     </section>
                 </div>
 
-                <!-- FOOTER -->
-                <footer class="mt-6 pt-6 pb-6 border-t border-gray-200 dark:border-gray-800 flex justify-center text-xs sm:text-sm text-gray-500 dark:text-gray-400 text-center flex-shrink-0">
-                    <div>
-                        © Copyright App by Bg Fer - 2026
+                                <!-- FOOTER -->
+                <footer class="mt-6 pt-6 pb-6 border-t border-gray-200 dark:border-gray-800 flex justify-center text-xs sm:text-sm text-center flex-shrink-0">
+                    <div class="font-semibold tracking-wide footer-shimmer">
+                              © 2026 Laporan Penjualan Anna • Developed by Bang FER. All rights reserved.
                     </div>
                 </footer>
             </main>
