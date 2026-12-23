@@ -36,25 +36,47 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
         .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-              /* Animasi Teks Footer Shimmer / Gradient Berjalan */
-        .footer-shimmer {
+                      /* Container Teks Berjalan Responsif */
+        .marquee-wrapper {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marqueeScroll 18s linear infinite;
             background: linear-gradient(90deg, #6b7280 0%, #10b981 35%, #14b8a6 50%, #10b981 65%, #6b7280 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: textShimmer 4s linear infinite;
         }
-        .dark .footer-shimmer {
+        .dark .marquee-content {
             background: linear-gradient(90deg, #9ca3af 0%, #34d399 35%, #2dd4bf 50%, #34d399 65%, #9ca3af 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        @keyframes textShimmer {
-            to { background-position: 200% center; }
+        /* Berhenti sebentar saat disentuh / kursor diarahkan */
+        .marquee-wrapper:hover .marquee-content {
+            animation-play-state: paused;
         }
+        @keyframes marqueeScroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Penyesuaian kecepatan di Tablet & PC/Laptop agar tidak terlalu cepat/lambat */
+        @media (min-width: 768px) {
+            .marquee-content { animation-duration: 24s; }
+        }
+        @media (min-width: 1024px) {
+            .marquee-content { animation-duration: 28s; }
+        }
+
 
     </style>
 </head>
@@ -734,10 +756,12 @@
                     </section>
                 </div>
 
-                                <!-- FOOTER -->
-                <footer class="mt-6 pt-6 pb-6 border-t border-gray-200 dark:border-gray-800 flex justify-center text-xs sm:text-sm text-center flex-shrink-0">
-                    <div class="font-semibold tracking-wide footer-shimmer">
-                              © 2026 Laporan Penjualan Anna • Developed by Bang FER. All rights reserved.
+                                      <!-- FOOTER -->
+                <footer class="mt-6 pt-5 pb-6 border-t border-gray-200 dark:border-gray-800 flex-shrink-0 w-full overflow-hidden">
+                    <div class="marquee-wrapper">
+                        <div class="marquee-content font-semibold tracking-wide text-xs sm:text-sm md:text-base">
+                                    © 2026 Laporan Penjualan Anna • Developed by Bang FER. All rights reserved.
+                        </div>
                     </div>
                 </footer>
             </main>
